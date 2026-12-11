@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "title": "Claude restart",
+  "palette": [
+    {"title": "Restart outdated Claude Code instances", "command": "claude-restart.arm", "words": "claude update upgrade restart"},
+    {"title": "Restart all Claude Code instances", "command": "claude-restart.restartall", "words": "claude restart all every network reconnect claude.ai"},
+    {"title": "Cancel pending Claude Code restarts", "command": "claude-restart.cancel", "words": "claude update upgrade restart"},
+    {"title": "Relaunch the Claude Code sessions from before the reboot", "command": "claude-restart.relaunch", "words": "claude reboot relaunch resume remote control"},
+    {"title": "Forget the Claude Code sessions from before the reboot", "command": "claude-restart.forget", "words": "claude reboot relaunch"}
+  ]
+}

@@ -1,0 +1,71 @@
+#!/bin/sh
+here=$(dirname "$0")
+[ -n "$AGY_CALLS" ] && echo "$*" >>"$AGY_CALLS"
+case " $* " in
+  *" --version "*)
+    if [ "$FAKE_AGY" = "hang-version" ]; then exec sleep 61; fi
+    echo "${FAKE_AGY_VERSION-1.5.26}"
+    ;;
+  *" models "*)
+    case "$FAKE_AGY" in
+      signed-out) echo "Error: Please sign in to view available models. Launch the CLI without arguments to sign in." >&2; exit 1 ;;
+      offline) echo "Error: timed out waiting for available models" >&2; exit 1 ;;
+      hang-models) exec sleep 61 ;;
+    esac
+    echo "gemini-3.8-flash-high	Gemini 3.8 Flash (High)"
+    ;;
+  *" /usage "*)
+    case "$FAKE_AGY" in
+      hang) exec sleep 61 ;;
+      error) echo '{"status":"ERROR","response":"","error":"/usage failed: Post \"https://example.test\": connection refused"}'; exit 1 ;;
+      silent) exit 1 ;;
+    esac
+    cat "$here/../fixtures/agy-usage.json"
+    ;;
+  *" acp "*)
+    case "$FAKE_AGY" in
+      hang-acp) exec sleep 61 ;;
+      acp-silent) exit 1 ;;
+    esac
+    tier_name=${FAKE_AGY_TIER-Google AI Pro}
+    tier_id=${FAKE_AGY_TIER_ID-g1-pro-tier}
+    old=11111111-1111-4111-8111-111111111111
+    new=22222222-2222-4222-8222-222222222222
+    sessions=${FAKE_AGY_SESSIONS-"{\"sessionId\":\"$new\",\"cwd\":\"/w\",\"title\":\"a },{ \\\"x\",\"updatedAt\":\"2026-11-20T10:00:00Z\"},{\"sessionId\":\"$old\",\"cwd\":\"/w\",\"title\":\"b\",\"updatedAt\":\"2026-11-01T10:00:00Z\"}"}
+    while IFS= read -r req; do
+      id=$(printf '%s' "$req" | sed -n 's/.*"id":\([0-9]*\),.*/\1/p')
+      sid=$(printf '%s' "$req" | sed -n 's/.*"sessionId":"\([^"]*\)".*/\1/p')
+      method=$(printf '%s' "$req" | sed -n 's/.*"method":"\([^"]*\)".*/\1/p')
+      [ -n "$AGY_ACP_ASKED" ] && echo "$method $sid" >>"$AGY_ACP_ASKED"
+      case "$method" in
+        session/resume | session/load) [ -n "$AGY_ACP_CWD" ] && printf '%s\n' "$req" | sed -n 's/.*"cwd":"\([^"]*\)".*/\1/p' >>"$AGY_ACP_CWD" ;;
+      esac
+      case "$method:$FAKE_AGY" in
+        initialize:*)
+          echo '{"jsonrpc":"2.0","result":{"protocolVersion":1,"_meta":{"antigravity":{"tier":true}}},"id":'"$id"'}'
+          ;;
+        session/list:*)
+          printf '{"jsonrpc":"2.0","result":{"sessions":[%s]},"id":%s}\n' "$sessions" "$id"
+          ;;
+        session/new:*)
+          echo "session/new makes a saved conversation: never ask for it" >&2
+          exit 3
+          ;;
+        session/resume:resume-error | session/resume:acp-error | session/load:acp-error)
+          echo '{"jsonrpc":"2.0","error":{"code":-32603,"message":"Failed to read session"},"id":'"$id"'}'
+          ;;
+        session/resume:* | session/load:*)
+          echo '{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"'"$sid"'","update":{"id":'"$id"'}}}'
+          if [ -n "$tier_name" ] || [ -n "$tier_id" ]; then
+            printf '{"jsonrpc":"2.0","result":{"sessionId":"%s","_meta":{"antigravity":{"tier":{"name":"%s","id":"%s"}}}},"id":%s}\n' "$sid" "$tier_name" "$tier_id" "$id"
+          else
+            echo '{"jsonrpc":"2.0","result":{"sessionId":"'"$sid"'"},"id":'"$id"'}'
+          fi
+          ;;
+        session/close:*)
+          echo '{"jsonrpc":"2.0","result":{},"id":'"$id"'}'
+          ;;
+      esac
+    done
+    ;;
+esac

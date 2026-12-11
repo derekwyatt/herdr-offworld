@@ -1,0 +1,516 @@
+{
+  "id": "root",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [
+    -100,
+    -100
+  ],
+  "preview": "layouts/Offworld.svg",
+  "options": {
+    "markdown": {
+      "kind": "choice",
+      "label": "Markdown panel",
+      "description": "Which mod the MD key shows in the side panel. md-review comes with this layout; markdown-panel is the maker's own build, used only if you have it.",
+      "default": "md-review",
+      "choices": [
+        {
+          "value": "md-review",
+          "label": "md-review"
+        },
+        {
+          "value": "markdown-panel",
+          "label": "markdown-panel"
+        }
+      ],
+      "set": {
+        "md-review": {
+          "markdown": {
+            "hidden": false
+          },
+          "markdown-local": {
+            "hidden": true
+          }
+        },
+        "markdown-panel": {
+          "markdown": {
+            "hidden": true
+          },
+          "markdown-local": {
+            "hidden": false
+          }
+        }
+      }
+    },
+    "palette": {
+      "kind": "choice",
+      "label": "Command palette",
+      "description": "What the palette button opens. palette-nav is a copy of Herdr's palette with Ctrl+N / Ctrl+P, used only if you have it.",
+      "default": "herdr",
+      "choices": [
+        {
+          "value": "herdr",
+          "label": "Herdr's palette"
+        },
+        {
+          "value": "palette-nav",
+          "label": "palette-nav"
+        }
+      ]
+    },
+    "usage_limits": {
+      "kind": "switch",
+      "label": "Usage limits",
+      "description": "The agents' usage limits in the status bar (usage-limits mod).",
+      "default": true,
+      "set": {
+        "on": {
+          "usage-limits": {
+            "hidden": false
+          }
+        },
+        "off": {
+          "usage-limits": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "skillsgate": {
+      "kind": "switch",
+      "label": "Skills key",
+      "description": "The SKILLS key and its side panel (skillsgate mod).",
+      "default": true
+    },
+    "timeline": {
+      "kind": "switch",
+      "label": "Timeline key",
+      "description": "The TIMELINE key: your prompts beside the agent (over9k-prompts and timeline-toggle mods).",
+      "default": true
+    },
+    "claude_restart": {
+      "kind": "switch",
+      "label": "Claude restart",
+      "description": "A pill that offers to restart Claude Code sessions after Claude Code updates itself, and to bring them back after a reboot (claude-restart mod). It restarts nothing until you click it.",
+      "default": true
+    }
+  },
+  "theme": "Offworld",
+  "padding": 14,
+  "gap": 10,
+  "background": {
+    "image": "mods/offworld-frame/art/rain.png",
+    "fit": "cover"
+  },
+  "ui_font": "Share Tech Mono",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "terminal_opacity": 0.9,
+  "colors": {
+    "accent": "#45d67a",
+    "background": "#0c0b09",
+    "canvas": "#0c0b09",
+    "chrome": "#080a09",
+    "surface": "#100f0c",
+    "popover": "#100f0c",
+    "border": "#2e2c24",
+    "input": "#3a372d",
+    "selected": "#1c1a12",
+    "hover": "#16140f"
+  },
+  "children": [
+    {
+      "id": "top",
+      "type": "row",
+      "size": {
+        "px": 112
+      },
+      "gap": 10,
+      "resizable": false,
+      "children": [
+        {
+          "id": "plate",
+          "type": "block",
+          "size": {
+            "px": 76
+          },
+          "window_drag": true,
+          "background": "#1a1914",
+          "border": {
+            "width": 1,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "content": {
+            "mod": "offworld-frame",
+            "props": {
+              "part": "plate"
+            }
+          }
+        },
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "window_drag": true,
+          "background": "#080a09",
+          "border": {
+            "width": 2,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "padding": [
+            8,
+            14
+          ],
+          "content": {
+            "mod": "offworld-header"
+          }
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "type": "row",
+      "size": {
+        "weight": 1
+      },
+      "gap": 10,
+      "resizable": false,
+      "children": [
+        {
+          "id": "keys",
+          "type": "block",
+          "size": {
+            "px": 76
+          },
+          "background": "#1a1914",
+          "border": {
+            "width": 1,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "content": {
+            "mod": "offworld-frame",
+            "props": {
+              "part": "keys"
+            }
+          }
+        },
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": {
+            "px": 300
+          },
+          "min": 200,
+          "max": 480,
+          "gap": 10,
+          "resizable": true,
+          "divider": {
+            "width": 1,
+            "color": "#00000000",
+            "hover": "accent"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": {
+                "weight": 1.15
+              },
+              "min": 160,
+              "background": "#080a09",
+              "border": {
+                "width": 2,
+                "color": "#2e2c24"
+              },
+              "radius": 6,
+              "padding": [
+                10,
+                0
+              ],
+              "content": {
+                "mod": "offworld-spaces"
+              }
+            },
+            {
+              "id": "agents-docked",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 140,
+              "hidden": true,
+              "background": "#080a09",
+              "border": {
+                "width": 2,
+                "color": "#2e2c24"
+              },
+              "radius": 6,
+              "content": {
+                "mod": "offworld-agents"
+              }
+            }
+          ]
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "size": {
+            "weight": 1
+          },
+          "gap": 10,
+          "floating": [
+            {
+              "id": "alert",
+              "content": {
+                "mod": "offworld-alert"
+              },
+              "edge": "top",
+              "align": "center"
+            }
+          ],
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "gap": 10,
+                  "radius": 6,
+                  "background": "#0c0b0900",
+                  "border": {
+                    "width": 2,
+                    "color": "#2e2c24"
+                  },
+                  "focus": {
+                    "width": 2,
+                    "color": "#45d67a"
+                  },
+                  "header": {
+                    "content": {
+                      "mod": "offworld-pane"
+                    },
+                    "height": 30,
+                    "position": "top",
+                    "reveal": "always"
+                  },
+                  "lone": true,
+                  "veil": 0.35
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "hidden": true,
+              "background": "#080a09",
+              "border": {
+                "width": 2,
+                "color": "#2e2c24"
+              },
+              "radius": 6,
+              "padding": 6,
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    },
+                    {
+                      "id": "markdown",
+                      "type": "block",
+                      "content": {
+                        "mod": "md-review"
+                      }
+                    },
+                    {
+                      "id": "markdown-local",
+                      "type": "block",
+                      "hidden": true,
+                      "content": {
+                        "mod": "markdown-panel"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "skillsgate-panel",
+              "type": "column",
+              "size": {
+                "px": 400
+              },
+              "min": 380,
+              "max": 720,
+              "hidden": true,
+              "children": [
+                {
+                  "id": "skillsgate",
+                  "type": "block",
+                  "content": {
+                    "mod": "skillsgate"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monitor",
+          "type": "column",
+          "size": {
+            "px": 310
+          },
+          "min": 220,
+          "max": 520,
+          "background": "#080a09",
+          "border": {
+            "width": 2,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "children": [
+            {
+              "id": "agents",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 140,
+              "content": {
+                "mod": "offworld-agents"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "status-row",
+      "type": "row",
+      "size": {
+        "px": 62
+      },
+      "gap": 10,
+      "resizable": false,
+      "children": [
+        {
+          "id": "status",
+          "type": "block",
+          "size": {
+            "weight": 1.6
+          },
+          "background": "#080a09",
+          "border": {
+            "width": 2,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "padding": [
+            0,
+            16
+          ],
+          "content": {
+            "mod": "offworld-status"
+          }
+        },
+        {
+          "id": "usage-limits",
+          "type": "block",
+          "size": {
+            "weight": 1.4
+          },
+          "min": 130,
+          "background": "#080a09",
+          "border": {
+            "width": 2,
+            "color": "#2e2c24"
+          },
+          "radius": 6,
+          "padding": [
+            0,
+            14
+          ],
+          "content": {
+            "mod": "usage-limits",
+            "props": {
+              "look": "offworld",
+              "scale": 1.4,
+              "panelScale": 1.82,
+              "hiddenWindows": [
+                "claude:weekly_scoped:Fable"
+              ]
+            }
+          },
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "floating": [
+    {
+      "id": "focus-dim",
+      "content": {
+        "mod": "focus-dim"
+      },
+      "edge": "bottom",
+      "align": "end"
+    },
+    {
+      "id": "space-swap",
+      "content": {
+        "mod": "space-swap"
+      },
+      "edge": "bottom",
+      "align": "end"
+    },
+    {
+      "id": "fullscreen",
+      "content": {
+        "mod": "fullscreen"
+      },
+      "edge": "bottom",
+      "align": "start"
+    },
+    {
+      "id": "claude-restart",
+      "content": {
+        "mod": "claude-restart",
+        "props": {
+          "look": "offworld"
+        }
+      },
+      "edge": "top",
+      "align": "center"
+    }
+  ],
+  "link_handlers": [
+    "link-router"
+  ]
+}

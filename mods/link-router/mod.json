@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Link router",
+  "link_handlers": [
+    { "kind": "url", "pattern": "^https?://" },
+    { "kind": "file", "pattern": "." }
+  ]
+}

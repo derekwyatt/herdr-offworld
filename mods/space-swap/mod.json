@@ -1,0 +1,2 @@
+{ "place": "none", "title": "Space swap", "overlay": { "kind": "popup", "width": 1, "height": 1, "frame": "none" },
+  "palette": [{ "title": "Swap to the previous space", "command": "mod.open", "args": { "name": "space-swap" }, "words": "space last previous back toggle" }] }

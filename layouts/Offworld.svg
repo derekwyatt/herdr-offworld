@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#050807"/>
+  <!-- plate: the V-K eye -->
+  <rect x="6" y="6" width="24" height="34" rx="2" fill="#1a1914" stroke="#2e2c24"/>
+  <circle cx="18" cy="21" r="8" fill="#020403" stroke="#41ff7e" stroke-width="1.2"/>
+  <circle cx="18" cy="21" r="3" fill="#020403" stroke="#2a9a52" stroke-width="0.8"/>
+  <circle cx="21" cy="18" r="1.2" fill="#ff2b1c"/>
+  <!-- header: hazard band, MU/TH/UR line, keycap tabs, neon ad -->
+  <rect x="34" y="6" width="280" height="34" rx="2" fill="#020403" stroke="#2e2c24"/>
+  <g fill="#f2c200"><rect x="38" y="9" width="4" height="2"/><rect x="46" y="9" width="4" height="2"/><rect x="54" y="9" width="4" height="2"/><rect x="62" y="9" width="4" height="2"/><rect x="70" y="9" width="4" height="2"/><rect x="78" y="9" width="4" height="2"/><rect x="86" y="9" width="4" height="2"/><rect x="94" y="9" width="4" height="2"/><rect x="102" y="9" width="4" height="2"/><rect x="110" y="9" width="4" height="2"/><rect x="118" y="9" width="4" height="2"/><rect x="126" y="9" width="4" height="2"/><rect x="134" y="9" width="4" height="2"/><rect x="142" y="9" width="4" height="2"/><rect x="150" y="9" width="4" height="2"/><rect x="158" y="9" width="4" height="2"/><rect x="166" y="9" width="4" height="2"/><rect x="174" y="9" width="4" height="2"/><rect x="182" y="9" width="4" height="2"/><rect x="190" y="9" width="4" height="2"/><rect x="198" y="9" width="4" height="2"/><rect x="206" y="9" width="4" height="2"/><rect x="214" y="9" width="4" height="2"/><rect x="222" y="9" width="4" height="2"/><rect x="230" y="9" width="4" height="2"/><rect x="238" y="9" width="4" height="2"/><rect x="246" y="9" width="4" height="2"/><rect x="254" y="9" width="4" height="2"/><rect x="262" y="9" width="4" height="2"/><rect x="270" y="9" width="4" height="2"/><rect x="278" y="9" width="4" height="2"/></g>
+  <rect x="38" y="15" width="20" height="5" fill="#41ff7e"/>
+  <rect x="61" y="16" width="44" height="3" fill="#41ff7e" opacity="0.7"/><rect x="105" y="16" width="2" height="3" fill="#ff6a1a"/>
+  <text x="178" y="21" font-family="monospace" font-size="7" fill="#c4ffd4" text-anchor="middle" letter-spacing="2">HERDR</text>
+  <rect x="300" y="15" width="10" height="5" fill="#300604" stroke="#ff2b1c" stroke-width="0.6"/>
+  <rect x="38" y="27" width="30" height="9" rx="1" fill="#41ff7e"/>
+  <rect x="71" y="27" width="22" height="9" rx="1" fill="#1a1914" stroke="#2e2c24"/>
+  <rect x="96" y="27" width="22" height="9" rx="1" fill="#1a1914" stroke="#2e2c24"/>
+  <!-- semiotic key tiles -->
+  <rect x="6" y="44" width="24" height="122" rx="2" fill="#1a1914" stroke="#2e2c24"/>
+  <g><rect x="10" y="49" width="16" height="13" rx="2" fill="#ffb000"/><rect x="10" y="65" width="16" height="13" rx="2" fill="#ffb000"/><rect x="10" y="81" width="16" height="13" rx="2" fill="#1a1914" stroke="#ffb000" stroke-width="0.6"/><rect x="10" y="99" width="16" height="13" rx="2" fill="#41ff7e"/><rect x="10" y="115" width="16" height="13" rx="2" fill="#1a1914" stroke="#41ff7e" stroke-width="0.6"/><rect x="10" y="149" width="16" height="13" rx="2" fill="#1a1914" stroke="#f2c200" stroke-width="0.6"/></g>
+  <!-- incept registry -->
+  <rect x="34" y="44" width="64" height="122" rx="2" fill="#020403" stroke="#2e2c24"/>
+  <rect x="37" y="48" width="2" height="114" fill="#f2c200" opacity="0.6"/>
+  <rect x="42" y="52" width="52" height="24" fill="#0a2213" stroke="#41ff7e" stroke-width="0.8"/>
+  <rect x="45" y="57" width="34" height="4" fill="#c4ffd4"/><rect x="45" y="66" width="44" height="6" fill="#41ff7e" opacity="0.3"/>
+  <rect x="42" y="80" width="52" height="24" fill="#050d08" stroke="#0e2616"/>
+  <rect x="45" y="85" width="28" height="4" fill="#2a9a52"/>
+  <rect x="42" y="108" width="52" height="24" fill="#050d08" stroke="#0e2616"/>
+  <rect x="45" y="113" width="30" height="4" fill="#2a9a52"/>
+  <!-- terminal with Esper header -->
+  <rect x="102" y="44" width="148" height="122" rx="2" fill="#030806" stroke="#41ff7e"/>
+  <rect x="102" y="44" width="148" height="9" fill="#020403"/>
+  <rect x="106" y="47" width="30" height="3" fill="#c4ffd4"/><rect x="160" y="47" width="22" height="3" fill="#2ec8ff" opacity="0.7"/>
+  <g fill="#b8f7c8" opacity="0.6"><rect x="108" y="60" width="90" height="2"/><rect x="108" y="66" width="120" height="2"/><rect x="108" y="72" width="70" height="2"/><rect x="108" y="78" width="104" height="2"/></g>
+  <!-- emergency alert -->
+  <rect x="130" y="92" width="96" height="30" fill="#300604" stroke="#ff2b1c"/>
+  <g fill="#f2c200"><rect x="130" y="92" width="6" height="3"/><rect x="142" y="92" width="6" height="3"/><rect x="154" y="92" width="6" height="3"/><rect x="166" y="92" width="6" height="3"/><rect x="178" y="92" width="6" height="3"/><rect x="190" y="92" width="6" height="3"/><rect x="202" y="92" width="6" height="3"/><rect x="214" y="92" width="6" height="3"/></g>
+  <text x="136" y="106" font-family="monospace" font-size="7" fill="#ff2b1c" letter-spacing="1">EMERGENCY</text>
+  <text x="222" y="106" font-family="monospace" font-size="6" fill="#ffb000" text-anchor="end">09:41</text>
+  <!-- Voight-Kampff -->
+  <rect x="254" y="44" width="60" height="122" rx="2" fill="#020403" stroke="#2e2c24"/>
+  <circle cx="263" cy="58" r="5" fill="none" stroke="#41ff7e"/><circle cx="263" cy="58" r="2" fill="#41ff7e"/>
+  <rect x="271" y="55" width="36" height="3" fill="#c4ffd4"/>
+  <circle cx="263" cy="76" r="5" fill="none" stroke="#2a9a52"/><circle cx="263" cy="76" r="1.5" fill="#2a9a52"/>
+  <rect x="271" y="73" width="30" height="3" fill="#2a9a52"/>
+  <!-- status -->
+  <rect x="6" y="170" width="180" height="24" rx="2" fill="#020403" stroke="#2e2c24"/>
+  <text x="40" y="187" font-family="monospace" font-size="10" fill="#41ff7e">05 02 01 00</text>
+  <text x="180" y="187" font-family="monospace" font-size="10" fill="#c4ffd4" text-anchor="end">14:22</text>
+  <rect x="190" y="170" width="124" height="24" rx="2" fill="#020403" stroke="#2e2c24"/>
+  <rect x="196" y="181" width="60" height="2" fill="#41ff7e"/><rect x="262" y="181" width="44" height="2" fill="#ffb000"/>
+</svg>

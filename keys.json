@@ -1,0 +1,13 @@
+{
+  "global": {
+    "f11": "fullscreen.toggle",
+    "ctrl-shift-y": "mod.open:space-swap",
+    "alt-shift-m": "mod.open:timeline-toggle"
+  },
+  "layout:Offworld": {
+    "ctrl-shift-m": "offworld-header.markdown",
+    "ctrl-shift-b": "offworld-header.index",
+    "ctrl-shift-a": "offworld-header.lapd",
+    "ctrl-shift-d": "offworld-header.dock"
+  }
+}
