@@ -116,7 +116,7 @@ background `#0c0b09`, text `#c6c1b0`, cursor and accent `#45d67a`; working `#45d
   `usage-limits`, hidden until the option shows it). Root floats: `focus-dim`, `space-swap`,
   `fullscreen` (bottom), `claude-restart` (top centre, `props.look: "offworld"`).
   `link_handlers: ["link-router"]`. `usage-limits` props: `look: "offworld"`, `scale: 1.4`,
-  `panelScale: 1.82`, `hiddenWindows: ["claude:weekly_scoped:Fable"]`.
+  `panelScale: 1.82`.
 - Options: `markdown` (choice; its `set` shows `markdown` and hides `markdown-local`, or the
   reverse), `palette` (choice, read by offworld-status), `usage_limits` (switch; `set` shows or
   hides the block), `skillsgate`, `timeline` (switches read by offworld-header), `claude_restart`
@@ -143,6 +143,14 @@ background `#0c0b09`, text `#c6c1b0`, cursor and accent `#45d67a`; working `#45d
 
 ## Watch out
 
+- Questions (the `questions` mod, its own project: herdr-questions): the QUESTIONS key after the Timeline key
+  toggles its window (`mod.open {name: "questions"}`, also Ctrl+Shift+Q), lights while shared
+  `questions.shown` is true and shows the count from shared `questions.open`. A root float `questions`
+  with `props.host` draws nothing and keeps that count current while the window is closed. The window
+  takes this layout's look from the mod's own `LOOKS` table. The `questions` option (a switch) hides the
+  key and stops the host; the float names the mod, so switch it off, never remove it. It runs `sh` and
+  `python3`. Nothing is captured until the person presses Set up in the window, which adds a Stop hook
+  to Claude Code's `settings.json`; its auto-answer switch, off at first, makes one Haiku call per turn.
 - A hidden block may name a mod that is missing; a floating one may not (it shows an error box).
   So `claude-restart` is switched off by the `claude_restart` option, never removed. The two
   Markdown blocks are swapped by an option's `set` for the same reason, and `usage-limits` starts

@@ -2,7 +2,14 @@
   "global": {
     "f11": "fullscreen.toggle",
     "ctrl-shift-y": "mod.open:space-swap",
-    "alt-shift-m": "mod.open:timeline-toggle"
+    "alt-shift-m": "mod.open:timeline-toggle",
+    "ctrl-shift-q": "mod.open:questions"
+  },
+  "mod:questions": {
+    "escape": "questions.close",
+    "ctrl-alt-=": "questions.bigger",
+    "ctrl-alt--": "questions.smaller",
+    "ctrl-alt-0": "questions.reset"
   },
   "layout:Offworld": {
     "ctrl-shift-m": "offworld-header.markdown",

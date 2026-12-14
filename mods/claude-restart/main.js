@@ -281,6 +281,8 @@ const LOOKS = {
   bladerunner2050: { bg: "#020a0c", edge: "#17616b", glow: "#5fe3ea", text: "#d2fcff", dim: "#3f9aa4", font: "Share Tech Mono", alarm: "#f4d23c" },
   // VoightKampff: the machine's gunmetal, amber lamps, IBM Plex Mono; the red eyepiece is the alarm.
   vk: { bg: "#111315", edge: "#33383d", glow: "#ffa63d", text: "#e8e2d4", dim: "#a59f92", font: "IBM Plex Mono", alarm: "#ff3b2f" },
+  // BladeRunner-2099: shadow and sun, cream Big Shoulders; red alarm.
+  bladerunner2099: { bg: "#15100c", edge: "#4a3a2a", glow: "#ffb23e", text: "#f1e6c8", dim: "#b8a684", font: "Big Shoulders", alarm: "#ff4a36" },
   // Prometheus: holographic cyan on dark glass, Jura; magenta alarm.
   prometheus: { bg: "#060b12", edge: "#2a6276", glow: "#7fe9ff", text: "#dff9ff", dim: "#8aa3ad", font: "Jura", alarm: "#ff3fb4" },
   // Offworld: green phosphor on black glass, red alarm.

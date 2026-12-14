@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Questions",
+  "overlay": { "kind": "window", "key": "questions", "keep": true, "frame": "none" },
+  "palette": [
+    { "title": "Questions Claude asked", "command": "mod.open", "args": { "name": "questions" }, "words": "questions asked open pending answer claude inbox toggle" }
+  ]
+}

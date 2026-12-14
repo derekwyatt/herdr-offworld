@@ -13,7 +13,7 @@
 //   "tint"  a dark block in the overlay
 //   "hole"  a clear block in the overlay, over a terminal area
 import { View, div } from "gpui-kit";
-import { props, layout, shared, setShared, openOverlay, closeOverlay, window as herdrWindow } from "herdr";
+import { props, layout, layoutOptions, shared, setShared, openOverlay, closeOverlay, window as herdrWindow } from "herdr";
 
 const TINT = "#000000b9"; // black at ~73% (brightness 27.5%): raise the alpha to darken more
 const OPEN = "focus-dim.veil"; // shared: the open veil's overlay id, so a reloaded mod can close an orphan
@@ -99,6 +99,33 @@ function pad(node, v, h, outerSizing) {
     children: [...(v ? [spacer(v)] : []), row, ...(v ? [spacer(v)] : [])] };
 }
 
+// layout() is the layout as written plus clicks: options' `set` patches are not in it (AGENTS.md,
+// Layout options). A layout whose option shows a block hidden in the file (BladeRunner-2099's
+// bottom usage strip) would mirror without it, the hole's live terminal taller than the real one:
+// the two then resize the terminal back and forth and the hole covers the block. So apply the
+// selected options' patches to a copy first. Only the geometry fields; content is never patched.
+const GEOMETRY = ["hidden", "size", "min", "max", "gap", "padding", "divider", "border"];
+function withOptions(tree) {
+  const options = tree?.options;
+  if (!options || typeof options !== "object") return tree;
+  const chosen = layoutOptions() ?? {};
+  const copy = JSON.parse(JSON.stringify(tree));
+  const byId = new Map();
+  const index = (n) => { if (n?.id) byId.set(n.id, n); for (const ch of n?.children ?? []) index(ch); };
+  index(copy);
+  for (const [key, opt] of Object.entries(options)) {
+    if (!opt?.set) continue;
+    const v = chosen[key] ?? opt.default;
+    const patch = opt.set[opt.kind === "switch" ? (v ? "on" : "off") : String(v)];
+    for (const [id, fields] of Object.entries(patch ?? {})) {
+      const node = byId.get(id);
+      if (!node || !fields) continue;
+      for (const k of GEOMETRY) if (k in fields) { if (fields[k] === null) delete node[k]; else node[k] = fields[k]; }
+    }
+  }
+  return copy;
+}
+
 // Give every generated node a unique id.
 function withIds(n, counter = { i: 0 }) {
   n.id = `focus-dim-${counter.i++}`;
@@ -123,7 +150,7 @@ export default class FocusDim extends View {
   }
 
   open() {
-    const tree = layout();
+    const tree = withOptions(layout());
     let veilLayout;
     try {
       veilLayout = tree && typeof tree === "object" ? withIds(mirror(tree)) : null;

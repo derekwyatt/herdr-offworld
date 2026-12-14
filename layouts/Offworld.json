@@ -88,6 +88,12 @@
       "description": "The TIMELINE key: your prompts beside the agent (over9k-prompts and timeline-toggle mods).",
       "default": true
     },
+    "questions": {
+      "kind": "switch",
+      "label": "Questions key",
+      "description": "The QUESTIONS key and its window: the questions Claude Code asked in passing, kept until answered (questions mod, which needs its Claude Code hook).",
+      "default": true
+    },
     "claude_restart": {
       "kind": "switch",
       "label": "Claude restart",
@@ -462,10 +468,7 @@
             "props": {
               "look": "offworld",
               "scale": 1.4,
-              "panelScale": 1.82,
-              "hiddenWindows": [
-                "claude:weekly_scoped:Fable"
-              ]
+              "panelScale": 1.82
             }
           },
           "hidden": true
@@ -486,6 +489,17 @@
       "id": "space-swap",
       "content": {
         "mod": "space-swap"
+      },
+      "edge": "bottom",
+      "align": "end"
+    },
+    {
+      "id": "questions",
+      "content": {
+        "mod": "questions",
+        "props": {
+          "host": true
+        }
       },
       "edge": "bottom",
       "align": "end"
