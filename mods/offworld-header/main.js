@@ -14,7 +14,7 @@
 // app run.
 
 import { View, div, svg } from "gpui-kit";
-import { h_flex, v_flex } from "gpui-base";
+import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, agents, run, openOverlay, window, shared, setShared, layout, nextCommand, focused, layoutOptions } from "herdr";
 import { TabDrag } from "./tabdrag.js";
 
@@ -139,6 +139,7 @@ const toggleQuestions = () => run("mod.open", { name: "questions" });
 export default class OffworldHeader extends View {
   init(_props, cx) {
     this.tabdrag = new TabDrag(6); // dragging tabs to reorder them (tabdrag.js)
+    this.scroll = ScrollHandle.new(); // keeps the shown tab in view as you cycle (as the shipped `tabs` does)
     this.panels = JSON.parse(localStorage.getItem("panels") ?? "{}");
     // The width each space keeps for each side panel: { space: { panel: px } }.
     try { this.sizes = JSON.parse(localStorage.getItem("panel-sizes") ?? "{}"); } catch { this.sizes = {}; }
@@ -216,6 +217,13 @@ export default class OffworldHeader extends View {
   render() {
     const space = spaces().find((p) => p.active);
     const shown = this.tabdrag.arrange(space?.tabs ?? []);
+    // Scroll the row so the shown tab stays in view when it changes (tab.next/prev, a click, a move).
+    const active = shown.findIndex((c) => c.active);
+    if (shown[active]?.id !== this.selected || active !== this.selectedIndex) {
+      this.selected = shown[active]?.id; this.selectedIndex = active;
+      if (active >= 0) this.scroll.scroll_to_item(active);
+    }
+    const reveal = (_size, cx) => { if (active >= 0) { this.scroll.scroll_to_item(active); cx.notify(); } };
     const w = window();
     const ps = panes();
 
@@ -226,6 +234,8 @@ export default class OffworldHeader extends View {
       const lit = c.active && !blocked;
       const ink = blocked ? C.pale : lit ? C.void : C.phosDim;
       return h_flex().id(`tab-${c.id}`).h(26).pl(6).pr(10).gap(8).flex_none().items_center().rounded(2)
+        // A rename or status mark on this or an earlier tab can push the shown one out.
+        .when(i <= active, (el) => el.on_size_change(reveal))
         .border(1).border_b(4).border_color(blocked ? C.red : lit ? C.phosDim : C.bezelHi)
         .bg(blocked ? C.redBg : lit ? C.phos : C.bezel)
         .text_color(ink).font_family(CRT).text_size(20).line_height(1)
@@ -279,7 +289,8 @@ export default class OffworldHeader extends View {
       .child(h_flex().gap(8).items_center().min_w(0)
         .child(side("index", "◧ CRYO"))
         .when(mode === "stacked", (el) => el.child(side("lapd", "◧ CREW")))
-        .child(h_flex().id("tab-scroll").flex_1().min_w(0).items_center().gap(6).overflow_x_scrollbar()
+        .child(h_flex().id("tab-scroll").flex_1().min_w(0).items_center().gap(6).overflow_x_scrollbar().track_scroll(this.scroll)
+            .on_size_change(reveal)
           // A press on a tab starts a drag; moves and the release are followed window-wide (tabdrag.js).
           .on_window_mouse_move((e, cx) => this.tabdrag.move(e, cx))
           .on_window_mouse_up("left", (_e, cx) => this.tabdrag.release(cx))
